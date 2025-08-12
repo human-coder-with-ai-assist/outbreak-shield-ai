@@ -1,0 +1,120 @@
+/* --- Theme Variables --- */
+:root {
+  --bg: #0f172a; /* slate-900 */
+  --bg-card: rgba(2, 6, 23, 0.55);
+  --glass: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.10);
+  --accent: #38bdf8; /* sky-400 */
+  --accent-2: #22d3ee; /* cyan-400 */
+  --text: #e2e8f0; /* slate-200 */
+  --muted: #94a3b8; /* slate-400 */
+  --danger: #ef4444; /* red-500 */
+  --success: #22c55e; /* green-500 */
+}
+
+/* --- Page Background --- */
+html, body, [data-testid="stAppViewContainer"] {
+  background: radial-gradient(1200px 800px at 10% 10%, #172554 0%, #0b1220 35%, #080d19 60%, #050a14 100%) !important;
+}
+
+/* --- Gradient Header --- */
+.title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--text);
+  text-align: left;
+  padding: 18px 24px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(34,211,238,0.15));
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+.subtitle {
+  color: var(--muted);
+  margin: -4px 2px 18px 2px;
+}
+
+/* --- KPI Cards (Glassmorphism) --- */
+.kpi-card {
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.kpi-label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.kpi-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- Section Card --- */
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 16px 8px 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.section-title {
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Alert Badges --- */
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.80rem;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--muted);
+}
+.badge-danger { color: #fecaca; background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.35); }
+.badge-success { color: #bbf7d0; background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.35); }
+
+/* --- Outbreak Card --- */
+.outbreak-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.outbreak-title { color: #fecaca; font-weight: 700; }
+.outbreak-count { color: var(--text); font-size: 1.6rem; font-weight: 800; }
+
+/* --- DataFrame tweaks --- */
+[data-testid="stDataFrame"] div[data-testid="stTable"] td, 
+[data-testid="stDataFrame"] div[data-testid="stTable"] th { color: var(--text) !important; }
+
+/* --- Hide Streamlit chrome for cleaner look --- */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;} 
+
+/* --- Risk Utility Colors --- */
+.risk-red { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.45); }
+.risk-orange { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.45); }
+.risk-yellow { background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.45); }
+.risk-green { background: rgba(34,197,94,0.16); border: 1px solid rgba(34,197,94,0.45); }
+
+.hotspot-card { border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.hotspot-title { font-weight: 800; color: var(--text); }
+.hotspot-sub { color: var(--muted); font-size: 0.85rem; } 

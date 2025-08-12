@@ -1,0 +1,13 @@
+graph TD
+  A[HL7 v2 Senders<br/>Labs/EHR Interfaces] -->|ADT / ORU| B[FastAPI Ingestion API]
+  B --> C[HL7 Parser<br/>v2 to FHIR-aligned objects]
+  C --> D[Analytics Writer]
+  D --> E[(SQLite Analytics DB<br/>infection_events)]
+  C --> F[Optional FHIR Sender]
+  F --> G[(FHIR Server)]
+  D --> H[AI Trigger]
+  H --> I[Outbreak Detector<br/>IsolationForest]
+  H --> J[Care Gap Analyzer<br/>OpenAI SDK]
+  I --> K[WebSocket Manager]
+  J --> K
+  K --> L[Streamlit Dashboard<br/>Real-time KPIs & Alerts] 

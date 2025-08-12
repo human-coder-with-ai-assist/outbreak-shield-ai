@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant Src as HL7 Source
+  participant API as Ingestion API
+  participant Parser as HL7 Parser
+  participant DB as SQLite Analytics
+  participant ML as Outbreak Detector
+  participant LLM as Care Gap Analyzer
+  participant WS as WS Hub
+  participant UI as Dashboard
+
+  Src->>API: POST HL7 (ADT/ORU)
+  API->>Parser: Parse v2 → FHIR-aligned
+  Parser->>DB: Insert positive infection event
+  API->>ML: Trigger detection
+  ML-->>API: Anomaly? (-1)
+  API->>WS: outbreak_alert (JSON)
+  API->>LLM: If outbreak, analyze care gaps
+  LLM-->>API: gaps + recommendations (JSON)
+  API->>WS: care_gap_alert (JSON)
+  WS-->>UI: Live updates (no refresh) 
